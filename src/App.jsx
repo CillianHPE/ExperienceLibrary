@@ -19,9 +19,7 @@ const HOME = '#/';
 const EXAMPLES = '#/examples';
 const PAGE_TYPES = '#/types';
 const COMPOSITIONS = '#/compositions';
-const REPAINTS = '#/repaints';
 const INSIGHTS = '#/insights';
-const FOCUS = '#/focus';
 
 // Two groups: the library itself, and what we learn from it. Lists that grow with the content
 // (products, flows) are collapsed parents built from the data, so new entries need no navigation change.
@@ -30,12 +28,9 @@ const navItems = [
   { label: 'Home', url: HOME },
   {
     label: 'Analysis', type: 'group', level: -1, children: [
+      // Hub and spoke: Overview is the hub. Priorities, Usage, Coverage, Focus areas and Repaints are its
+      // spokes, reached from the cards on Overview and returning to it through the link in their page header.
       { label: 'Overview', url: INSIGHTS },
-      { label: 'Priorities', url: `${INSIGHTS}/priorities` },
-      { label: 'Usage', url: `${INSIGHTS}/usage` },
-      { label: 'Coverage', url: `${INSIGHTS}/coverage` },
-      { label: 'Focus areas', url: FOCUS },
-      { label: 'Repaints', url: REPAINTS },
     ],
   },
   {
@@ -57,15 +52,15 @@ const currentRoute = () => {
   if (!section || (section === 'examples' && !id)) return { page: 'gallery', params: Object.fromEntries(new URLSearchParams(search)) };
   if (section === 'product' && getProduct(id)) return { page: 'gallery', product: getProduct(id), active: `#/product/${id}` };
   if (section === 'insights' && !id) return { page: 'insights', active: INSIGHTS };
-  if (section === 'insights' && ['priorities', 'usage', 'coverage'].includes(id)) return { page: id, active: `${INSIGHTS}/${id}` };
-  if (section === 'focus' && !id) return { page: 'focus', active: FOCUS };
-  if (section === 'focus' && getFocusArea(id)) return { page: 'focus-detail', id, active: FOCUS };
+  if (section === 'insights' && ['priorities', 'usage', 'coverage'].includes(id)) return { page: id, active: INSIGHTS };
+  if (section === 'focus' && !id) return { page: 'focus', active: INSIGHTS };
+  if (section === 'focus' && getFocusArea(id)) return { page: 'focus-detail', id, active: INSIGHTS };
   if (section === 'types' && !id) return { page: 'page-types', active: PAGE_TYPES };
   if (section === 'type' && getPageType(id)) return { page: 'gallery', pageType: id, active: PAGE_TYPES };
   if (section === 'compositions' && !id) return { page: 'compositions', active: COMPOSITIONS };
   if (section === 'compositions' && getComposition(id)) return { page: 'gallery', composition: id, active: COMPOSITIONS };
-  if (section === 'repaints' && !id) return { page: 'repaints', active: REPAINTS };
-  if (section === 'repaints' && getRepaint(id)) return { page: mode === 'full' ? 'repaint-full' : 'repaint', id, active: REPAINTS };
+  if (section === 'repaints' && !id) return { page: 'repaints', active: INSIGHTS };
+  if (section === 'repaints' && getRepaint(id)) return { page: mode === 'full' ? 'repaint-full' : 'repaint', id, active: INSIGHTS };
   // A wizard step has no page of its own: its address opens the wizard at that step.
   if (section === 'examples' && wizardFlowOf(id)) {
     const flow = wizardFlowOf(id);

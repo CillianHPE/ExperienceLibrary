@@ -171,6 +171,7 @@ export function Focus() {
       gap="medium"
       title="Focus areas"
       subtitle="What each priority looks like in products today, and what to build."
+      parent={<Anchor href="#/insights" label="Overview" />}
       note={method}
     >
       <Panel gap="small">

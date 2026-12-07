@@ -79,7 +79,7 @@ export function Variation({ dimension, examples, products }) {
         {stat('Products using more than one', `${mixed.length} of ${inProducts.length}`, mixed.length ? mixed.join(', ') : undefined)}
         {proposed && (
           <Box direction="row" align="center" gap="small" responsive={false}>
-            <Meter type="circle" size="xxsmall" thickness="small" max={tagged.length} values={[{ value: matching }]} aria-hidden="true" />
+            <Meter type="circle" round size="xxsmall" thickness="small" max={tagged.length} values={[{ value: matching }]} aria-hidden="true" />
             {stat('Already use the proposed approach', `${matching} of ${tagged.length} screens`, proposed.label)}
           </Box>
         )}

@@ -39,6 +39,7 @@ export function RepaintIndex() {
   return (
     <PageLayout
       title="Repaints"
+      parent={<Anchor href="#/insights" label="Overview" />}
       subtitle="Product screens rebuilt with HPE Design System components, each modelled on a page example from the Examples Library, shown beside the original."
     >
       <ExampleGrid>

@@ -94,12 +94,12 @@ export const focusAreas = [
         question: 'What does each screen use to say that something is healthy, at risk or failing?',
         proposed: 'icon-label',
         variants: [
-          { id: 'icon-label', label: 'Icon or dot with a label' },
-          { id: 'coloured-text', label: 'Coloured text or number' },
-          { id: 'icon-only', label: 'Icon alone' },
-          { id: 'colour-only', label: 'Colour bar or block alone' },
-          { id: 'badge', label: 'Filled badge' },
-          { id: 'text-only', label: 'Plain text alone' },
+          { id: 'icon-label', label: 'Icon with label' },
+          { id: 'coloured-text', label: 'Coloured text' },
+          { id: 'icon-only', label: 'Icon only' },
+          { id: 'colour-only', label: 'Colour only' },
+          { id: 'badge', label: 'Badge' },
+          { id: 'text-only', label: 'Text only' },
         ],
         screens: {
           'pcai-tools-frameworks': ['icon-label'], 'pcai-model-catalog': ['icon-label'], 'dscc-storage-summary': ['icon-label'], 'dscc-storage-capacity': ['icon-label'],
