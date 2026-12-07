@@ -1,0 +1,7 @@
+body { margin: 0; }
+.example-thumb { aspect-ratio: 16 / 10; }
+.example-thumb img, .flow-step-thumb img { object-position: top left; }
+/* The navigation menu draws a divider under every group; the last group has nothing below it to separate. */
+nav > ul > li:last-child > div > [role="group"] { border-bottom: none; }
+/* Group items sit at the top level, so the group heading drops its extra 8px offset to share their left edge. */
+nav [role="presentation"]:has(> [role="heading"]) { margin-left: 0; }
